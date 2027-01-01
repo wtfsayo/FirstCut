@@ -1,0 +1,34 @@
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "firstcut-video"
+version = "0.1.0"
+description = "Edit English talking-head recordings into reviewable, captioned video projects locally."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26", "scipy>=1.11", "opencv-python-headless>=4.9,<5", "pillow>=10.2",
+    "pocketsphinx>=5.1", "faster-whisper>=1.2.1,<2", "onnxruntime>=1.20,<2",
+    "tokenizers>=0.20,<1", "textblob>=0.19,<1", "nltk>=3.9,<4",
+    "font-caladea==0.0.2", "font-roboto==0.0.1",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.23,<2"]
+
+[project.scripts]
+firstcut = "firstcut.cli:main"
+firstcut-mcp = "firstcut.server:main"
+firstcut-isolate = "firstcut.isolate:main"
+
+[tool.uv.build-backend]
+module-name = "firstcut"
+source-include = ["proofs/timeline/*.lean", "proofs/timeline/*.py", "proofs/timeline/*.toml", "proofs/timeline/lean-toolchain", "proofs/timeline/lake-manifest.json", "examples/*", "tests/*.py", ".github/workflows/*.yml", ".gitignore", "uv.lock"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

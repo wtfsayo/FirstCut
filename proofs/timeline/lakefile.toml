@@ -1,0 +1,14 @@
+name = "timeline"
+defaultTargets = ["ranges", "coverage", "rights"]
+
+[[lean_exe]]
+name = "ranges"
+root = "Timeline"
+
+[[lean_exe]]
+name = "coverage"
+root = "Coverage"
+
+[[lean_exe]]
+name = "rights"
+root = "Rights"

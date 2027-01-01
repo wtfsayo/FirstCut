@@ -1,0 +1,24 @@
+name: FirstCut
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.11'
+      - run: uv sync --locked --extra mcp
+      - run: uv run --locked python -m unittest discover -s tests
+      - run: uv build
+      - run: uv run --locked firstcut --help
+      - if: github.event_name == 'workflow_dispatch' && runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg aria2
+          uv run --locked firstcut doctor
+          uv run --locked python examples/evaluate.py demo

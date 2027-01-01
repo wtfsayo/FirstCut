@@ -1,0 +1,15 @@
+.venv/
+.ruff_cache/
+__pycache__/
+.lake/
+*.pyc
+.DS_Store
+/dist/
+/demo/
+*-cut/
+*.mp4
+*.webm
+*.sqlite
+*.onnx
+*.wav
+*.flac

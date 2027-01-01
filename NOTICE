@@ -1,0 +1,15 @@
+FirstCut's MIT license covers its original code, not source footage, third-party media, dependencies or model weights.
+
+Included data
+- src/firstcut/bd.rnnn: unmodified beguiling-drafter-2018-08-30 model from GregorR/rnnoise-models. The author states that the weights are not subject to copyright. This is not a grant of the MIT license. SHA-256 ae3f7411e1e6a884f839a4a145c394408398f09854dbc1216ee02faafc98a17b.
+  https://github.com/GregorR/rnnoise-models/blob/master/README.md
+- dvids-rights.json: reviewed public media identifiers and bylines, not recordings. The appearance of U.S. Department of War visual information does not imply or constitute DoW endorsement. Check item-level notices and third-party rights. https://www.dvidshub.net/about/copyright
+
+Fetched separately
+- Faster Whisper base.en (MIT): https://huggingface.co/Systran/faster-whisper-base.en
+- Quantized CLIP (MIT): https://huggingface.co/Xenova/clip-vit-base-patch32
+- WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved. The downloaded archive contains its LICENSE. https://wordnet.princeton.edu/license-and-commercial-use
+- Caladea and Roboto fonts are supplied by their Python packages under Apache 2.0. OpenCV supplies its own face detector. FFmpeg and aria2 are separate programs, not linked or bundled. Other installed dependencies retain their own licenses.
+- Optional Vox, Parakeet, WeSep and MossFormer weights are not included. Check their terms before use.
+
+The example downloads WIKITONGUES: Sandra speaking English and Guyanese Creole by Wikitongues and Elise Lieberman under CC BY-SA 4.0. Video edits, captions and comparisons based on it are CC BY-SA 4.0, not MIT. See examples/sources.json. No recordings or automatically sourced media are distributed with the code.
